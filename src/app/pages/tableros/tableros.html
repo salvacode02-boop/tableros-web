@@ -1,0 +1,78 @@
+<h1>Tableros</h1>
+<p class="subtitulo">Crea tableros para organizar las imágenes que encuentres en Explorar.</p>
+
+<div class="distribucion">
+  <section class="caja">
+    <h2>Nuevo tablero</h2>
+
+    @if (mensaje()) {
+      <p class="mensaje exito" role="status">{{ mensaje() }}</p>
+    }
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      @let nombre = formulario.controls.nombre;
+      <div class="campo">
+        <label for="nombre">Nombre *</label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          [class.campo-invalido]="nombre.invalid && nombre.touched"
+          [attr.aria-invalid]="nombre.invalid && nombre.touched"
+          aria-describedby="error-nombre"
+        />
+        @if (nombre.invalid && nombre.touched) {
+          <p class="error-campo" id="error-nombre">
+            @if (nombre.hasError('requerido')) {
+              El nombre es obligatorio.
+            } @else if (nombre.hasError('muyCorto')) {
+              El nombre debe tener al menos 3 caracteres (sin contar espacios de los extremos).
+            } @else if (nombre.hasError('muyLargo')) {
+              El nombre puede tener como máximo 60 caracteres.
+            }
+          </p>
+        }
+      </div>
+
+      @let descripcion = formulario.controls.descripcion;
+      <div class="campo">
+        <label for="descripcion">Descripción (opcional)</label>
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          [class.campo-invalido]="descripcion.invalid && descripcion.touched"
+          [attr.aria-invalid]="descripcion.invalid && descripcion.touched"
+          aria-describedby="error-descripcion"
+        ></textarea>
+        <p class="contador">{{ descripcion.value.length }}/200</p>
+        @if (descripcion.hasError('maxlength') && descripcion.touched) {
+          <p class="error-campo" id="error-descripcion">
+            La descripción puede tener como máximo 200 caracteres.
+          </p>
+        }
+      </div>
+
+      <button class="boton" type="submit">Guardar tablero</button>
+    </form>
+  </section>
+
+  <section class="caja">
+    <h2>Tus tableros ({{ tablerosService.tableros().length }})</h2>
+
+    @if (tablerosService.hayTableros()) {
+      <ul class="lista">
+        @for (tablero of tablerosService.tableros(); track tablero.id) {
+          <li>
+            <a [routerLink]="['/tableros', tablero.id]">{{ tablero.nombre }}</a>
+            <span class="cantidad">{{ tablero.imagenes.length }} {{ tablero.imagenes.length === 1 ? 'imagen' : 'imágenes' }}</span>
+            @if (tablero.descripcion) {
+              <p>{{ tablero.descripcion }}</p>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="vacio">Todavía no hay tableros. Crea el primero con el formulario.</p>
+    }
+  </section>
+</div>

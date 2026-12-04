@@ -1,0 +1,103 @@
+<h1>Explorar</h1>
+<p class="subtitulo">Busca imágenes en Wikimedia Commons y arrástralas a tus tableros.</p>
+
+<form class="buscador" (submit)="buscar($event)" role="search">
+  <label for="busqueda" class="oculto">Término de búsqueda</label>
+  <input
+    id="busqueda"
+    type="text"
+    [formControl]="busqueda"
+    placeholder="Por ejemplo: architecture, coffee, bicycles"
+  />
+  <button class="boton" type="submit" [disabled]="estado() === 'cargando'">
+    Buscar
+  </button>
+</form>
+
+<div class="distribucion">
+  <section aria-label="Resultados">
+    @if (mensaje(); as m) {
+      <p class="mensaje flotante" [class]="m.tipo" role="status" aria-live="polite">{{ m.texto }}</p>
+    }
+
+    @switch (estado()) {
+      @case ('inicial') {
+        <p class="mensaje info">Escribe un término y pulsa "Buscar" para ver imágenes.</p>
+      }
+      @case ('cargando') {
+        <p class="mensaje info cargando" role="status">Buscando "{{ terminoBuscado() }}"…</p>
+      }
+      @case ('error') {
+        <p class="mensaje error" role="alert">
+          Error de conexión: no se pudo contactar con Wikimedia. Revisa tu internet e inténtalo de nuevo.
+        </p>
+      }
+      @case ('listo') {
+        @if (resultados().length === 0) {
+          <p class="mensaje aviso">Sin resultados para "{{ terminoBuscado() }}". Prueba con otro término.</p>
+        } @else {
+          <div class="galeria">
+            @for (imagen of resultados(); track imagen.id) {
+              <article
+                class="tarjeta arrastrable"
+                [class.arrastrando]="imagenArrastrada() === imagen.id"
+                draggable="true"
+                (dragstart)="alEmpezarArrastre($event, imagen)"
+                (dragend)="alTerminarArrastre()"
+              >
+                <img [src]="imagen.miniaturaUrl" [alt]="imagen.titulo" draggable="false" loading="lazy" />
+                <div class="tarjeta-cuerpo">
+                  <p class="tarjeta-titulo">{{ imagen.titulo }}</p>
+                  <a [href]="imagen.fichaUrl" target="_blank" rel="noopener" draggable="false">
+                    Ver en Wikimedia
+                  </a>
+                  @if (tablerosService.hayTableros()) {
+                    <div class="guardar-en">
+                      <label class="oculto" [for]="'destino-' + imagen.id">Guardar en</label>
+                      <select #destino [id]="'destino-' + imagen.id">
+                        @for (tablero of tablerosService.tableros(); track tablero.id) {
+                          <option [value]="tablero.id">{{ tablero.nombre }}</option>
+                        }
+                      </select>
+                      <button class="boton" type="button" (click)="guardarEn(destino.value, imagen)">
+                        Guardar
+                      </button>
+                    </div>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        }
+      }
+    }
+  </section>
+
+  <aside class="caja panel" aria-label="Tableros">
+    <h2>Tus tableros</h2>
+    @if (tablerosService.hayTableros()) {
+      <p class="ayuda">Arrastra una imagen y suéltala sobre un tablero.</p>
+      <ul class="destinos">
+        @for (tablero of tablerosService.tableros(); track tablero.id) {
+          <li
+            class="destino"
+            [class.resaltado]="tableroResaltado() === tablero.id"
+            (dragenter)="alEntrarEnTablero($event, tablero.id)"
+            (dragover)="alEntrarEnTablero($event, tablero.id)"
+            (dragleave)="alSalirDeTablero($event, tablero.id)"
+            (drop)="alSoltarEnTablero($event, tablero.id)"
+          >
+            <strong>{{ tablero.nombre }}</strong>
+            <span>{{ tablero.imagenes.length }} {{ tablero.imagenes.length === 1 ? 'imagen' : 'imágenes' }}</span>
+            <a [routerLink]="['/tableros', tablero.id]" draggable="false">Ver tablero</a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>
+        Todavía no tienes tableros.
+        <a routerLink="/tableros">Crea tu primer tablero</a>
+      </p>
+    }
+  </aside>
+</div>

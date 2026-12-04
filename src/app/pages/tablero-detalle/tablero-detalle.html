@@ -1,0 +1,35 @@
+<a class="volver" routerLink="/tableros">← Volver a Tableros</a>
+
+@if (tablero(); as tablero) {
+  <h1>{{ tablero.nombre }}</h1>
+  <p class="subtitulo">{{ tablero.descripcion || 'Sin descripción.' }}</p>
+
+  @if (tablero.imagenes.length === 0) {
+    <div class="caja vacio">
+      <p>Este tablero está vacío.</p>
+      <p>Ve a <a routerLink="/explorar">Explorar</a>, busca imágenes y arrástralas a este tablero.</p>
+    </div>
+  } @else {
+    <p class="total">{{ tablero.imagenes.length }} {{ tablero.imagenes.length === 1 ? 'imagen guardada' : 'imágenes guardadas' }}</p>
+    <div class="galeria">
+      @for (imagen of tablero.imagenes; track imagen.id) {
+        <article class="tarjeta">
+          <img [src]="imagen.miniaturaUrl" [alt]="imagen.titulo" loading="lazy" />
+          <div class="tarjeta-cuerpo">
+            <p class="tarjeta-titulo">{{ imagen.titulo }}</p>
+            <a [href]="imagen.fichaUrl" target="_blank" rel="noopener">Ver en Wikimedia</a>
+            <button class="boton boton-secundario" type="button" (click)="quitar(imagen.id)">
+              Quitar
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+} @else {
+  <div class="caja vacio">
+    <h1>Tablero no encontrado</h1>
+    <p>No existe ningún tablero con ese identificador.</p>
+    <a class="boton" routerLink="/tableros">Ir a la lista de tableros</a>
+  </div>
+}

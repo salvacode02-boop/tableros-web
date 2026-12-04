@@ -1,1 +1,206 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-oscuro: #1f2937;
+  --color-texto: #111827;
+  --color-suave: #6b7280;
+  --color-borde: #d1d5db;
+  --color-fondo: #f3f4f6;
+  --color-primario: #2563eb;
+  --color-primario-oscuro: #1d4ed8;
+  --color-exito: #15803d;
+  --color-exito-fondo: #dcfce7;
+  --color-aviso: #a16207;
+  --color-aviso-fondo: #fef9c3;
+  --color-error: #b91c1c;
+  --color-error-fondo: #fee2e2;
+  --radio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+.subtitulo {
+  margin: 0 0 1.5rem;
+  color: var(--color-suave);
+}
+
+.caja {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primario);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: var(--color-primario-oscuro);
+}
+
+.boton:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background: #fff;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+.boton-secundario:hover {
+  background: var(--color-error-fondo);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+input[type='text'],
+textarea,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.boton:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 1px;
+}
+
+.campo-invalido {
+  border-color: var(--color-error) !important;
+}
+
+.error-campo {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.contador {
+  margin: 0;
+  color: var(--color-suave);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.mensaje {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 5px solid;
+  margin-bottom: 1rem;
+}
+
+.mensaje.exito {
+  background: var(--color-exito-fondo);
+  border-color: var(--color-exito);
+  color: var(--color-exito);
+}
+
+.mensaje.aviso {
+  background: var(--color-aviso-fondo);
+  border-color: var(--color-aviso);
+  color: var(--color-aviso);
+}
+
+.mensaje.error {
+  background: var(--color-error-fondo);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.mensaje.info {
+  background: #fff;
+  border-color: var(--color-borde);
+  color: var(--color-suave);
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: #e5e7eb;
+}
+
+.tarjeta-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  flex: 1;
+}
+
+.tarjeta-titulo {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,136 @@
+.buscador {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.buscador input {
+  flex: 1;
+}
+
+.distribucion {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .distribucion {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flotante {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  margin: 0;
+  max-width: 90vw;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  font-weight: 600;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cargando::before {
+  content: '';
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--color-borde);
+  border-top-color: var(--color-primario);
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.arrastrable {
+  cursor: grab;
+}
+
+.arrastrable:active {
+  cursor: grabbing;
+}
+
+.arrastrando {
+  opacity: 0.45;
+  outline: 2px dashed var(--color-primario);
+}
+
+.guardar-en {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.guardar-en select {
+  padding: 0.35rem;
+}
+
+.guardar-en .boton {
+  padding: 0.35rem 0.7rem;
+}
+
+.panel {
+  position: sticky;
+  top: 5rem;
+}
+
+.ayuda {
+  margin-top: 0;
+  color: var(--color-suave);
+  font-size: 0.9rem;
+}
+
+.destinos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.destino {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem;
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radio);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.destino span {
+  color: var(--color-suave);
+  font-size: 0.85rem;
+}
+
+.destino a {
+  font-size: 0.85rem;
+}
+
+.destino.resaltado {
+  border-style: solid;
+  border-color: var(--color-primario);
+  background: #dbeafe;
+  transform: scale(1.03);
+}

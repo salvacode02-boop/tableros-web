@@ -1,0 +1,19 @@
+.volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.vacio {
+  text-align: center;
+  color: var(--color-suave);
+}
+
+.total {
+  color: var(--color-suave);
+  margin-top: -1rem;
+}
+
+.tarjeta .boton-secundario {
+  margin-top: auto;
+}
