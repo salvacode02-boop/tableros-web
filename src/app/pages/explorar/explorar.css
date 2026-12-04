@@ -131,6 +131,6 @@
 .destino.resaltado {
   border-style: solid;
   border-color: var(--color-primario);
-  background: #dbeafe;
+  background: var(--color-resaltado);
   transform: scale(1.03);
 }

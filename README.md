@@ -81,7 +81,7 @@ Con la app abierta en http://localhost:4200, en un navegador de escritorio:
 1. Ve a **Tableros** y pulsa **Guardar tablero** con el nombre vacío → aparece un error junto al campo y no se guarda nada.
 2. Crea **dos** tableros, por ejemplo **"Arquitectura moderna"** y **"Cafeterías"**.
 3. Ve a **Explorar**, escribe `architecture` y pulsa **Buscar** → aparecen hasta 12 imágenes de la API.
-4. Arrastra la **primera imagen** sobre el **primer tablero** del panel derecho → el tablero se resalta en azul mientras la imagen está encima y, al soltar, aparece un mensaje **verde** de confirmación. La tarjeta sigue en los resultados.
+4. Arrastra la **primera imagen** sobre el **primer tablero** del panel derecho → el tablero se resalta en violeta mientras la imagen está encima y, al soltar, aparece un mensaje **verde** de confirmación. La tarjeta sigue en los resultados.
 5. Arrastra **la misma imagen** otra vez al **primer tablero** → aparece un aviso **amarillo** de duplicado y no se guarda otra copia.
 6. Arrastra **otra imagen** y suéltala **fuera** de los tableros → la tarjeta vuelve a su lugar y no se guarda nada.
 7. Arrastra **la primera imagen** al **segundo tablero** → se guarda también ahí (una imagen puede estar en varios tableros).

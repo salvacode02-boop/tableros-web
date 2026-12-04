@@ -1,11 +1,16 @@
 :root {
-  --color-oscuro: #1f2937;
-  --color-texto: #111827;
-  --color-suave: #6b7280;
-  --color-borde: #d1d5db;
-  --color-fondo: #f3f4f6;
-  --color-primario: #2563eb;
-  --color-primario-oscuro: #1d4ed8;
+  --color-oscuro: #2e1065;
+  --color-texto: #1e1b2e;
+  --color-suave: #6b6880;
+  --color-borde: #ddd6fe;
+  --color-fondo: #f5f3ff;
+  --color-superficie: #ffffff;
+  --color-primario: #7c3aed;
+  --color-primario-oscuro: #6d28d9;
+  --color-resaltado: #ede9fe;
+  --color-foco: #c4b5fd;
+  --color-deshabilitado: #a8a3b8;
+  --color-menu-texto: #ddd6fe;
   --color-exito: #15803d;
   --color-exito-fondo: #dcfce7;
   --color-aviso: #a16207;
@@ -47,7 +52,7 @@ a {
 }
 
 .caja {
-  background: #fff;
+  background: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
   padding: 1.25rem;
@@ -71,12 +76,12 @@ a {
 }
 
 .boton:disabled {
-  background: #9ca3af;
+  background: var(--color-deshabilitado);
   cursor: not-allowed;
 }
 
 .boton-secundario {
-  background: #fff;
+  background: var(--color-superficie);
   color: var(--color-error);
   border: 1px solid var(--color-error);
 }
@@ -104,7 +109,7 @@ select {
   border: 1px solid var(--color-borde);
   border-radius: 8px;
   font: inherit;
-  background: #fff;
+  background: var(--color-superficie);
 }
 
 textarea {
@@ -116,7 +121,7 @@ input:focus,
 textarea:focus,
 select:focus,
 .boton:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid var(--color-foco);
   outline-offset: 1px;
 }
 
@@ -163,7 +168,7 @@ select:focus,
 }
 
 .mensaje.info {
-  background: #fff;
+  background: var(--color-superficie);
   border-color: var(--color-borde);
   color: var(--color-suave);
 }
@@ -177,7 +182,7 @@ select:focus,
 .tarjeta {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
   overflow: hidden;
@@ -187,7 +192,7 @@ select:focus,
   width: 100%;
   height: 160px;
   object-fit: cover;
-  background: #e5e7eb;
+  background: var(--color-resaltado);
 }
 
 .tarjeta-cuerpo {

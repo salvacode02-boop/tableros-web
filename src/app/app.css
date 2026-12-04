@@ -24,7 +24,7 @@
 }
 
 .menu a {
-  color: #d6dbe4;
+  color: var(--color-menu-texto);
   text-decoration: none;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
@@ -35,7 +35,7 @@
 }
 
 .menu a.activo {
-  background: #fff;
+  background: var(--color-superficie);
   color: var(--color-oscuro);
   font-weight: 600;
 }
